@@ -11,3 +11,4 @@ export function formatMinOrder(amount: number): string {
     maximumFractionDigits: 0,
   }).format(amount).replace('Rp', 'Rp ')}`;
 }
+

@@ -26,3 +26,4 @@ export default function RatingLabel({ rating }: RatingLabelProps) {
     </p>
   );
 }
+

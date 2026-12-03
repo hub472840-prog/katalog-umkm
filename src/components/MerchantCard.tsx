@@ -7,6 +7,7 @@ import RatingLabel from './RatingLabel';
 interface MerchantCardProps {
   merchant: Merchant;
 }
+ 
 
 export default function MerchantCard({ merchant }: MerchantCardProps) {
   const tierLabel = {
