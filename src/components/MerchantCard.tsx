@@ -1,6 +1,6 @@
 
 import type { Merchant } from '../types/merchant';
-import { formatMinOrder } from '../utils/merchantFormat';
+import { formatMinOrder } from '../utils/merchantformat';
 import StatusBadge from './StatusBadge';
 import RatingLabel from './RatingLabel';
 
