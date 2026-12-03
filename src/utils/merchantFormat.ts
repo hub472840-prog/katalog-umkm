@@ -4,7 +4,10 @@ export function formatMinOrder(amount: number): string {
     return 'Tanpa minimal order';
   }
 
-  const formattedAmount = new Intl.NumberFormat('id-ID').format(amount);
-
-  return `Min. order Rp ${formattedAmount}`;
+  return `Min. order ${new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount).replace('Rp', 'Rp ')}`;
 }
