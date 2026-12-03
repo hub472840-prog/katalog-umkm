@@ -9,6 +9,6 @@ export interface product {
     status: productstatus;
     marchant_name: string;
     category_id: number;
-    craated_at: string;
+    created_at: string;
 
 }

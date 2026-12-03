@@ -1,20 +1,34 @@
-import './App.css'
-import ProductList from "./components/ProductList";
-import { products } from "./data/product";
+
+import MerchantList from './components/Merchantlist';
+import { merchants } from './data/merchant';
 
 function App() {
   return (
-    <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '24px 16px' }}>
-      <header>
-        <h1>Mini Katalog UMKM</h1>
-        <p>Menampilkan {products.length} produk pilihan lokal</p>
+    <main className="app-container">
+      <header className="hero">
+        <span className="hero-label">UMKM DIRECTORY</span>
+        <h1>Direktori Mitra UMKM</h1>
+        <p>
+          Temukan toko dan mitra UMKM terpercaya di sekitar Anda.
+          Lihat status toko, rating, dan promo menarik.
+        </p>
       </header>
 
-      {/* TODO: Render komponen ProductList dan kirimkan data products lewat props */}
-      <ProductList products={products} />
+      <section className="directory-section">
+        <div className="section-heading">
+          <span className="section-label">OUR PARTNERS</span>
+          <h2>Daftar Mitra Kami</h2>
+          <p>Pilihan toko UMKM untuk kebutuhan Anda.</p>
+        </div>
+
+        <MerchantList merchants={merchants} />
+      </section>
+
+      <footer className="app-footer">
+        <p>© 2026 Direktori Mitra UMKM. Semua hak dilindungi.</p>
+      </footer>
     </main>
-  )
+  );
 }
 
-
-export default App
+export default App;
