@@ -1,52 +1,214 @@
-/* === Tata Letak Galeri Produk (Grid Otomatis Responsif) === */
-.product-list {
+
+.app-container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+.hero {
+  padding: 65px 40px;
+  margin-top: 30px;
+  border-radius: 24px;
+  color: white;
+  background: linear-gradient(120deg, #123c70, #2563a6);
+}
+
+.hero-label,
+.section-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 18px 0 12px;
+}
+
+.hero p {
+  max-width: 600px;
+  line-height: 1.8;
+  color: #dceaff;
+}
+
+.directory-section {
+  padding: 55px 0;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.merchant-summary {
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.merchant-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-  padding: 16px 0;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
 }
 
-/* === Kartu Produk === */
-.product-card {
+.merchant-card {
+  padding: 24px;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 18px;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease;
 }
 
-.product-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+.merchant-card:hover {
+  transform: translateY(-4px);
 }
 
-.product-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
-  color: #1a202c;
+.merchant-closed {
+  opacity: 0.65;
+  background: #e9edf2;
 }
 
-.product-card p {
-  margin: 6px 0;
-  color: #4a5568;
-  font-size: 0.9rem;
-  line-height: 1.45;
+.merchant-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-/* === Indikator Badge Status === */
-.badge {
+.merchant-avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e0edff;
+  color: #1d4ed8;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.merchant-card h2 {
+  font-size: 19px;
+  margin: 20px 0 8px;
+}
+
+.merchant-city {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.merchant-tier {
+  margin: 16px 0;
+}
+
+.status-badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: #edf2f7;
-  color: #4a5568;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* === Status Kritis / Habis === */
-.stock-warning {
-  color: #e53e3e;
-  font-weight: 600;
+.badge-success {
+  color: #166534;
+  background: #dcfce7;
 }
+
+.badge-warning {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.badge-danger {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.badge-neutral {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.merchant-rating {
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.rating-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rating-high {
+  color: #15803d;
+}
+
+.rating-medium {
+  color: #b45309;
+}
+
+.rating-low {
+  color: #dc2626;
+}
+
+.merchant-order {
+  font-size: 14px;
+  color: #475569;
+  margin-top: 18px;
+}
+
+.promo-box {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.promo-box p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.empty-state {
+  padding: 35px;
+  text-align: center;
+  background: white;
+  border-radius: 15px;
+  color: #64748b;
+}
+
+.app-footer {
+  padding: 25px 0;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 40px 23px;
+    margin-top: 15px;
+  }
+
+  .directory-section {
+    padding: 35px 0;
+  }
+
+  .merchant-list {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+}
+
