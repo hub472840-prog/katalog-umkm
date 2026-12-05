@@ -1,6 +1,6 @@
 
 import type { Merchant } from '../types/merchant';
-import MerchantCard from './Merchantcard';
+import MerchantCard from './merchantcard';
 
 interface MerchantListProps {
   merchants: Merchant[];

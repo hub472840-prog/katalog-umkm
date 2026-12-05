@@ -2,6 +2,7 @@ export type productstatus = "active" | "draf";
 
 export interface product {
     id: number;
+    sku: string
     name: string;
     description: string;
     price: number;

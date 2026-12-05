@@ -1,13 +1,13 @@
 
 import type { Merchant } from '../types/merchant';
-import { formatMinOrder } from '../utils/merchantformat';
+import { formatMinOrder } from '../utils/merchantFormat';
 import StatusBadge from './StatusBadge';
 import RatingLabel from './RatingLabel';
 
 interface MerchantCardProps {
   merchant: Merchant;
 }
- 
+
 
 export default function MerchantCard({ merchant }: MerchantCardProps) {
   const tierLabel = {
@@ -24,9 +24,8 @@ export default function MerchantCard({ merchant }: MerchantCardProps) {
 
   return (
     <article
-      className={`merchant-card ${
-        merchant.is_open ? '' : 'merchant-closed'
-      }`}
+      className={`merchant-card ${merchant.is_open ? '' : 'merchant-closed'
+        }`}
     >
       <div className="merchant-card-header">
         <div className="merchant-avatar">
