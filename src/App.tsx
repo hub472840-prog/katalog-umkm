@@ -1,35 +1,30 @@
+import MerchantList from './components/merchantlist'
+import { merchants } from './data/merchant'
+import ProductList from './components/ProductList'
+import { products } from './data/product'
+import ProductCounter from './components/ProductCounter'
 
-import MerchantList from './components/Merchantlist';
-import { merchants } from './data/merchant';
+import './App.css'
+
+
 
 function App() {
+
   return (
-    <main className="app-container">
-      <header className="hero">
-        <span className="hero-label">UMKM DIRECTORY</span>
-        <h1>Direktori Mitra UMKM</h1>
-        <p>
-          Temukan toko dan mitra UMKM terpercaya di sekitar Anda.
-          Lihat status toko, rating, dan promo menarik.
-        </p>
+
+    <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '24px 16px' }}>
+      <header>
+        <h1>Mini Katalog UMKM</h1>
+        <p>Menampilkan {products.length} produk pilihan lokal</p>
       </header>
 
-      <section className="directory-section">
-        <div className="section-heading">
-          <span className="section-label">OUR PARTNERS</span>
-          <h2>Daftar Mitra Kami</h2>
-          <p>Pilihan toko UMKM untuk kebutuhan Anda.</p>
-        </div>
+      <ProductList products={products} />
 
-        <MerchantList merchants={merchants} />
-      </section>
-
-      <footer className="app-footer">
-        <p>© 2026 Direktori Mitra UMKM. Semua hak dilindungi.</p>
-      </footer>
+      <h2>Direktori Mitra UMKM</h2>
+      <MerchantList merchants={merchants} />
+      <ProductCounter />
     </main>
-  );
+  )
 }
 
-export default App;
-
+export default App
