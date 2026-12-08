@@ -11,7 +11,7 @@ export const products: product[] = [
         status: 'active',
         category_id: 1,
         marchant_name: 'Dapur Bu Sari',
-        created_at: '2026-01-12T08:00:00Z',
+        craated_at: '2026-01-12T08:00:00Z',
     },
     {
         id: 5,
@@ -22,7 +22,7 @@ export const products: product[] = [
         status: 'active',
         category_id: 3,
         marchant_name: 'Butik Kirana',
-        created_at: '2026-02-25T09:00:00Z',
+        craated_at: '2026-02-25T09:00:00Z',
     },
     {
         id: 3,
@@ -33,6 +33,6 @@ export const products: product[] = [
         status: 'draf',
         category_id: 1,
         marchant_name: 'Kue Mbak Rina',
-        created_at: '2026-01-20T10:00:00Z',
+        craated_at: '2026-01-20T10:00:00Z',
     },
 ]
