@@ -1,4 +1,3 @@
-
 interface StatusBadgeProps {
   label: string;
   variant: 'success' | 'warning' | 'danger' | 'neutral';

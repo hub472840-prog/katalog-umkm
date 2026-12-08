@@ -1,4 +1,3 @@
-
 interface RatingLabelProps {
   rating: number;
 }

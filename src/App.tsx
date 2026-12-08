@@ -3,7 +3,9 @@ import { merchants } from './data/merchant'
 import ProductList from './components/ProductList'
 import { products } from './data/product'
 import ProductCounter from './components/ProductCounter'
-
+import ContactForm from './components/objeck1'
+import TodoList from './components/objeck2'
+import UserProfile from './components/userprofile'
 import './App.css'
 
 
@@ -23,6 +25,9 @@ function App() {
       <h2>Direktori Mitra UMKM</h2>
       <MerchantList merchants={merchants} />
       <ProductCounter />
+      <ContactForm />
+      <TodoList />
+      < UserProfile />
     </main>
   )
 }
