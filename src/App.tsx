@@ -1,4 +1,4 @@
-import MerchantList from './components/merchantlist'
+import MerchantList from './components/merchantList'
 import { merchants } from './data/merchant'
 import ProductList from './components/ProductList'
 import { products } from './data/product'
