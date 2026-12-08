@@ -6,6 +6,7 @@ import ProductCounter from './components/ProductCounter'
 import ContactForm from './components/objeck1'
 import TodoList from './components/objeck2'
 import UserProfile from './components/userprofile'
+import Timer from './components/timer';
 import './App.css'
 
 
@@ -27,7 +28,8 @@ function App() {
       <ProductCounter />
       <ContactForm />
       <TodoList />
-      < UserProfile />
+      <UserProfile />
+      <Timer />
     </main>
   )
 }
