@@ -1,26 +1,60 @@
-// src/components/ProductList.tsx
-import type { product } from '../types/product'
-import ProductCard from './ProductCard'
+import { useEffect, useState } from "react";
+import type { product } from "../types/product";
+import ProductCard from "./ProductCard";
 
-interface ProductListProps {
-  products: product[]
-}
+function ProductList() {
+  const [products, setProducts] = useState<product[]>([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
-function ProductList({ products }: ProductListProps) {
-  // 1. Tangani kondisi jika daftar produk kosong (Empty State)
-  if (products.length === 0) {
-    return <p className="empty-message">Belum ada produk untuk ditampilkan.</p>
+  useEffect(() => {
+    let ignore = false;
+
+    async function fetchProducts() {
+      try {
+        const response = await fetch("http://localhost:3003/products");
+        const data: product[] = await response.json();
+
+        if (!ignore) {
+          setProducts(data);
+        }
+      } catch (error) {
+        if (!ignore) {
+          setErrorMessage("Gagal memuat data");
+        }
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    fetchProducts();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  if (isLoading) {
+    return <p>Loading...</p>;
   }
 
-  // 2. Lakukan perulangan list rendering dengan .map()
+  if (products.length === 0) {
+    return (
+      <p className="empty-message">
+        {errorMessage ? errorMessage : "Belum ada produk untuk ditampilkan"}
+      </p>
+    );
+  }
+
   return (
     <div className="product-list">
       {products.map((product) => (
-        // ATURAN PENTING: Atribut 'key' wajib ada dan harus unik!
         <ProductCard key={product.id} product={product} />
       ))}
     </div>
-  )
+  );
 }
 
-export default ProductList
+export default ProductList;
