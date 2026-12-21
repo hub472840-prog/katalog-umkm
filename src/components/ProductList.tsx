@@ -1,53 +1,8 @@
-import { useEffect, useState } from "react";
+// src/components/ProductList.tsx
 import type { product } from "../types/product";
 import ProductCard from "./ProductCard";
 
-function ProductList() {
-  const [products, setProducts] = useState<product[]>([]);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    let ignore = false;
-
-    async function fetchProducts() {
-      try {
-        const response = await fetch("http://localhost:3003/products");
-        const data: product[] = await response.json();
-
-        if (!ignore) {
-          setProducts(data);
-        }
-      } catch (error) {
-        if (!ignore) {
-          setErrorMessage("Gagal memuat data");
-        }
-      } finally {
-        if (!ignore) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    fetchProducts();
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
-
-  if (isLoading) {
-    return <p>Loading...</p>;
-  }
-
-  if (products.length === 0) {
-    return (
-      <p className="empty-message">
-        {errorMessage ? errorMessage : "Belum ada produk untuk ditampilkan"}
-      </p>
-    );
-  }
-
+function ProductList({ products }: { products: product[] }) {
   return (
     <div className="product-list">
       {products.map((product) => (
