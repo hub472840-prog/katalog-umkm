@@ -1,12 +1,12 @@
 import type {
   CreateProductInput,
-  Product,
+  product,
   UpdateProductInput,
 } from "../types/product";
 import request from "./http";
 
-export async function getProducts(): Promise<Product[]> {
-  return await request<Product[]>({
+export async function getProducts(): Promise<product[]> {
+  return await request<product[]>({
     method: "GET",
     url: "/products",
   });
@@ -14,8 +14,8 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function createProduct(
   input: CreateProductInput,
-): Promise<Product> {
-  return await request<Product>({
+): Promise<product> {
+  return await request<product>({
     method: "POST",
     url: "/products",
     data: {
@@ -29,8 +29,8 @@ export async function createProduct(
 export async function updateProduct(
   id: number,
   data: UpdateProductInput,
-): Promise<Product> {
-  return await request<Product>({
+): Promise<product> {
+  return await request<product>({
     method: "PATCH",
     url: `/products/${id}`,
     data,

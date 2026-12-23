@@ -1,59 +1,79 @@
-// src/pages/ProductsPage.tsx
-import { useEffect, useState } from 'react'
-import { getProducts } from '../api/products'
-import ProductList from '../components/ProductList'
-import type { product } from '../types/product'
+
+import { useEffect, useState } from "react";
+
+import {
+  deleteProduct,
+  getProducts,
+  updateProduct
+} from "../api/product";
+
+import type {
+  product,
+  UpdateProductInput
+} from "../types/product";
+
+import ProductList from "../components/ProductList";
 
 function ProductsPage() {
-  const [products, setProducts] = useState<product[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  // STATE
+const [products, setProducts] = useState<product[]>([]);
+
+  // READ PRODUCT
+  async function loadProducts() {
+    try {
+      const data = await getProducts();
+      setProducts(data);
+    } catch (error) {
+      console.error("Gagal mengambil produk:", error);
+    }
+  }
 
   useEffect(() => {
-    let ignore = false
+    loadProducts();
+  }, []);
 
-    async function loadData() {
-      try {
-        const data = await getProducts()
-        if (!ignore) {
-          setProducts(data)
-        }
-      } catch (error) {
-        if (!ignore) {
-          setErrorMessage(error instanceof Error ? error.message : 'Terjadi kendala jaringan')
-        }
-      } finally {
-        // TODO 1: Pastikan state loading diubah menjadi false baik sukses maupun gagal
-        if (!ignore) {
-          setIsLoading(false)
-        }
-      }
+  // DELETE PRODUCT
+  async function handleDeleteProduct(id: number) {
+    try {
+      await deleteProduct(id);
+
+      setProducts((current) =>
+        current.filter((product) => product.id !== id)
+      );
+    } catch (error) {
+      console.error("Gagal menghapus produk:", error);
     }
-
-    loadData()
-
-    return () => {
-      ignore = true
-    }
-  }, [])
-
-  // TODO 2: Tampilkan pesan teks "Sedang memuat katalog..." jika isLoading bernilai true
-  if (isLoading) {
-    return <p className="loading-state">Sedang memuat data katalog UMKM...</p>
   }
 
-  // TODO 3: Tampilkan pesan error dengan role="alert" jika errorMessage tidak null
-  if (errorMessage !== null) {
-    return <p role="alert" className="error-state">Gagal memuat produk: {errorMessage}</p>
+  // UPDATE PRODUCT
+  async function handleSaveProduct(
+    id: number,
+    input: UpdateProductInput
+  ) {
+    try {
+      const updatedProduct = await updateProduct(id, input);
+
+      setProducts((current) =>
+        current.map((product) =>
+          product.id === id ? updatedProduct : product
+        )
+      );
+    } catch (error) {
+      console.error("Gagal memperbarui produk:", error);
+    }
   }
 
-  // Tampilan ketika data berhasil didapatkan
   return (
-    <section>
-      <p>Menampilkan {products.length} produk dari server</p>
-      <ProductList products={products} />
-    </section>
-  )
+    <div>
+      <h1>Daftar Produk</h1>
+
+      <ProductList
+        products={products}
+        onDelete={handleDeleteProduct}
+        onSave={handleSaveProduct}
+      />
+    </div>
+  );
 }
 
-export default ProductsPage
+export default ProductsPage;

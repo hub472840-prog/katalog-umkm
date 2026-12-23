@@ -1,4 +1,3 @@
-// src/App.tsx
 import ProductsPage from "./pages/productpages";
 
 function App() {

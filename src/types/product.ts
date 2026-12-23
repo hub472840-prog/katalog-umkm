@@ -1,6 +1,6 @@
 export type ProductStatus = "active" | "draft";
 
-export interface Product {
+export interface product {
     sku: string;
     id: number;
     name: string;
@@ -13,8 +13,8 @@ export interface Product {
     created_at: string;
 }
 
-export type CreateProductInput = Omit<Product, "id" | "created_at">;
-export type UpdateProductInput = Partial<Product>
+export type CreateProductInput = Omit<product, "id" | "created_at">;
+export type UpdateProductInput = Partial<product>
 // export interface CreateProductInput {
 //   sku: string;
 //   name: string;
