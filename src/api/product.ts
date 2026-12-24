@@ -11,6 +11,12 @@ export async function getProducts(): Promise<product[]> {
     url: "/products",
   });
 }
+export async function getProduct(id: number): Promise<product> {
+  return await request<product>({
+    method: "GET",
+    url: `/products/${id}`,
+  });
+}
 
 export async function createProduct(
   input: CreateProductInput,
@@ -42,4 +48,10 @@ export async function deleteProduct(id: number): Promise<void> {
     method: "DELETE",
     url: `/products/${id}`,
   });
+}
+export async function getproduct(id: number): Promise<product> {
+  return await request<product>({
+    method: "GET",
+    url: `/products/${id}`,
+  })
 }

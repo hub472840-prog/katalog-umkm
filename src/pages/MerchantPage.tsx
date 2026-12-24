@@ -13,7 +13,7 @@ import {
 } from '../api/merchants'
 
 import MerchantForm from '../components/MerchantForm'
-import MerchantList from '../components/Merchantlist'
+import MerchantList from '../components/merchantList'
 
 export default function MerchantPage() {
     const [merchants, setMerchants] = useState<Merchant[]>([])

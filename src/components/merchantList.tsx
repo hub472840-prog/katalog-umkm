@@ -1,13 +1,17 @@
 
 import type { Merchant } from '../types/merchant';
-import MerchantCard from './Merchantcard';
+import MerchantCard from './MerchantCard';
 
 interface MerchantListProps {
   merchants: Merchant[];
+  onDelete: (id: number) => void;
+  deletingId: number | null;
 }
 
 export default function MerchantList({
   merchants,
+  onDelete,
+  deletingId,
 }: MerchantListProps) {
   if (merchants.length === 0) {
     return (
@@ -37,6 +41,8 @@ export default function MerchantList({
           <MerchantCard
             key={merchant.id}
             merchant={merchant}
+            onDelete={onDelete}
+            isDeleting={deletingId === merchant.id}
           />
         ))}
       </div>
