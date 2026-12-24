@@ -1,70 +1,86 @@
 
-import type { Merchant } from '../types/merchant';
-import { formatMinOrder } from '../utils/merchantformat';
-import StatusBadge from './StatusBadge';
-import RatingLabel from './RatingLabel';
+import type { Merchant } from '../types/merchant'
+import { formatMinOrder } from '../utils/merchantFormat'
+import StatusBadge from './StatusBadge'
 
 interface MerchantCardProps {
-  merchant: Merchant;
+    merchant: Merchant
+    onDelete: (id: number) => void
+    isDeleting: boolean
 }
- 
 
-export default function MerchantCard({ merchant }: MerchantCardProps) {
-  const tierLabel = {
-    verified: 'Verified',
-    unggulan: 'Unggulan',
-    reguler: 'Reguler',
-  };
+const TIER_BADGE = {
+    verified: { label: 'Verified', variant: 'success' },
+    unggulan: { label: 'Unggulan', variant: 'warning' },
+    reguler: { label: 'Reguler', variant: 'neutral' },
+} as const
 
-  const tierVariant = {
-    verified: 'success',
-    unggulan: 'warning',
-    reguler: 'neutral',
-  } as const;
+function MerchantCard({
+    merchant,
+    onDelete,
+    isDeleting,
+}: MerchantCardProps) {
+    const tier = TIER_BADGE[merchant.tier]
 
-  return (
-    <article
-      className={`merchant-card ${
-        merchant.is_open ? '' : 'merchant-closed'
-      }`}
-    >
-      <div className="merchant-card-header">
-        <div className="merchant-avatar">
-          {merchant.name.charAt(0).toUpperCase()}
-        </div>
+    return (
+        <article className="merchant-card">
+            <div className="merchant-card-top">
+                <div className="merchant-badges">
+                    <StatusBadge
+                        label={merchant.is_open ? 'Buka' : 'Tutup'}
+                        variant={merchant.is_open ? 'success' : 'danger'}
+                    />
 
-        <StatusBadge
-          label={merchant.is_open ? 'Buka' : 'Tutup'}
-          variant={merchant.is_open ? 'success' : 'danger'}
-        />
-      </div>
+                    <StatusBadge
+                        label={tier.label}
+                        variant={tier.variant}
+                    />
+                </div>
 
-      <h2>{merchant.name}</h2>
-      <p className="merchant-city">📍 {merchant.city}</p>
+                <button
+                    type="button"
+                    className="merchant-delete-button"
+                    onClick={() => onDelete(merchant.id)}
+                    disabled={isDeleting}
+                    aria-label={`Hapus ${merchant.name}`}
+                    title="Hapus mitra"
+                >
+                    {isDeleting ? 'Menghapus...' : 'Hapus'}
+                </button>
+            </div>
 
-      <div className="merchant-tier">
-        <StatusBadge
-          label={tierLabel[merchant.tier]}
-          variant={tierVariant[merchant.tier]}
-        />
-      </div>
+            <div className="merchant-card-content">
+                <div className="merchant-avatar">
+                    {merchant.name.charAt(0).toUpperCase()}
+                </div>
 
-      <div className="merchant-rating">
-        ⭐ {merchant.rating.toFixed(1)} / 5.0
-      </div>
+                <h3 className="merchant-name">{merchant.name}</h3>
 
-      <RatingLabel rating={merchant.rating} />
+                <p className="merchant-city">
+                    <span aria-hidden="true">📍</span> {merchant.city}
+                </p>
+            </div>
 
-      <p className="merchant-order">
-        {formatMinOrder(merchant.min_order)}
-      </p>
+            <div className="merchant-card-details">
+                <div className="merchant-detail">
+                    <span>Rating</span>
+                    <strong>⭐ {merchant.rating.toFixed(1)}</strong>
+                </div>
 
-      {merchant.promo_text && (
-        <div className="promo-box">
-          <strong>🎉 Promo Spesial</strong>
-          <p>{merchant.promo_text}</p>
-        </div>
-      )}
-    </article>
-  );
+                <div className="merchant-detail">
+                    <span>Minimal order</span>
+                    <strong>{formatMinOrder(merchant.min_order)}</strong>
+                </div>
+            </div>
+
+            {merchant.promo_text && (
+                <p className="promo-box">
+                    <span aria-hidden="true">🎁</span>
+                    {' '}{merchant.promo_text}
+                </p>
+            )}
+        </article>
+    )
 }
+
+export default MerchantCard

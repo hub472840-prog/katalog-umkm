@@ -1,14 +1,27 @@
-export type productstatus = "active" | "draf";
+export type ProductStatus = "active" | "draft";
 
 export interface product {
+    sku: string;
     id: number;
     name: string;
     description: string;
     price: number;
     stock: number;
-    status: productstatus;
-    marchant_name: string;
+    status: ProductStatus;
+    merchant_name: string;
     category_id: number;
     created_at: string;
-
 }
+
+export type CreateProductInput = Omit<product, "id" | "created_at">;
+export type UpdateProductInput = Partial<product>
+// export interface CreateProductInput {
+//   sku: string;
+//   name: string;
+//   description: string;
+//   price: number;
+//   stock: number;
+//   status: ProductStatus;
+//   category_id: number;
+//   merchant_name: string;
+// }
